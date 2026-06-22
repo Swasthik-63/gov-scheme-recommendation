@@ -173,9 +173,9 @@ function truncate(str, maxLen) {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// /recommend ENDPOINT
+// /api/match-schemes ENDPOINT
 // ═════════════════════════════════════════════════════════════════════════════
-app.post('/recommend', (req, res) => {
+app.post('/api/match-schemes', (req, res) => {
   const {
     age        = 0,
     income     = 0,
@@ -371,8 +371,13 @@ app.post('/recommend', (req, res) => {
 });
 
 // ─── Health Check ─────────────────────────────────────────────────────────────
-app.get('/health', (_req, res) =>
+app.get('/api/health', (_req, res) =>
   res.json({ status: 'ok', schemes: schemes.length })
+);
+
+// ─── Root endpoint ────────────────────────────────────────────────────────────
+app.get('/api', (_req, res) =>
+  res.json({ message: 'Government Scheme Recommendation API', version: '1.0.0' })
 );
 
 // ─── Start ────────────────────────────────────────────────────────────────────

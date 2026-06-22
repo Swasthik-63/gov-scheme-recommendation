@@ -32,7 +32,7 @@ const Results = () => {
       try {
         // Mock delay for UX
         await new Promise(r => setTimeout(r, 800));
-        const response = await fetch('http://localhost:5000/recommend', {
+        const response = await fetch('http://localhost:5000/api/match-schemes', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(userData)
